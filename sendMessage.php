@@ -2,6 +2,11 @@
 require_once 'config.php';
 
 $data = json_decode(file_get_contents("php://input"), true);
+if (!isset($data['username']) || !isset($data['message'])) {
+    echo json_encode(["status" => "No data provided yet"]);
+    exit;
+}
+
 $username = $conn->real_escape_string($data['username']);
 $message = $conn->real_escape_string($data['message']);
 
